@@ -1,9 +1,9 @@
 import React, { useEffect, type FC, useRef, useState } from 'react';
-import ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client';
 import reactToWebComponent from 'react-to-webcomponent';
 import { window as w } from '@wix/site-window';
 import useDeepCompareEffect from 'use-deep-compare-effect';
-import styles from './element.module.css';
+import styles from './jobber-widget.module.css';
 import { type EmbedObject } from '../../../../hooks/useFetchJobberForms';
 import NoMarkup from './no-markup';
 
@@ -169,7 +169,7 @@ const CustomElement: FC<Props> = ({
 	return <div ref={containerRef} className={styles.root} />;
 };
 
-const customElement = reactToWebComponent(CustomElement, React, ReactDOM as any, {
+const customElement = reactToWebComponent(CustomElement, React, ReactDOM, {
 	props: {
 		embedScript: 'json',
 		formType: 'string',
