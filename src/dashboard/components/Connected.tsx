@@ -2,6 +2,7 @@ import React, { useState, type FC } from 'react';
 import { Box, Text, EmptyState, Button } from '@wix/design-system';
 import { Edit as EditIcon } from '@wix/wix-ui-icons-common';
 import { httpClient } from '@wix/essentials';
+import { getAppApiUrl } from '../../utils/api-url';
 import jobberIcon from '../../assets/jobber-widget/jobber-icon.png';
 
 export const Connected: FC = () => {
@@ -9,7 +10,7 @@ export const Connected: FC = () => {
 	const handleOpenEditor = async () => {
 		setIsOpening(true);
 
-		const res = await httpClient.fetchWithAuth(`${import.meta.env.BASE_API_URL}/editor-url`);
+		const res = await httpClient.fetchWithAuth(`${getAppApiUrl()}/editor-url`);
 
 		const data = await res.json();
 

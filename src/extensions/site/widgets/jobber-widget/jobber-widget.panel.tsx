@@ -7,7 +7,7 @@ import {
 	Dropdown,
 	FormField,
 	SectionHelper,
-	DropdownLayoutValueOption,
+	type DropdownLayoutValueOption,
 	Loader,
 	Text,
 	Button,
@@ -16,13 +16,14 @@ import {
 
 import '@wix/design-system/styles.global.css';
 import { v4 as uuidv4 } from 'uuid';
+import { httpClient } from '@wix/essentials';
 import {
 	useJobberForms,
 	type EmbedObject,
 	type JobberForm,
 } from '../../../../hooks/useFetchJobberForms';
-import pageMetadata from '../../../../dashboard/pages/page.json';
-import { getInstance } from '../../../../backend/get-app-instance.web';
+import { APP_ID } from '../../../../utils/ids';
+import { getAppApiUrl } from '../../../../utils/api-url';
 
 /**
  * Store a form on the widget: its processed embed, which is what the site widget
@@ -91,9 +92,16 @@ const Panel: FC = () => {
 			.catch((err) => console.error('Failed to read widget settings:', err))
 			.finally(() => setPropsLoaded(true));
 
-		getInstance().then(({ site }) => {
-			setDashboardUrl(`https://manage.wix.com/dashboard/${site?.siteId}/${pageMetadata.id}`);
-		});
+		httpClient
+			.fetchWithAuth(`${getAppApiUrl()}/get-app-instance`)
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data) => {
+				const siteId = data?.site?.siteId;
+				if (siteId) {
+					setDashboardUrl(`https://manage.wix.com/dashboard/${siteId}/app/${APP_ID}`);
+				}
+			})
+			.catch((err) => console.error('Failed to read the app instance:', err));
 	}, []);
 
 	const selectedForm = useMemo(

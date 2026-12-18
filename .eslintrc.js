@@ -11,5 +11,8 @@ module.exports = {
 			version: 'detect',
 		},
 	},
-	rules: {},
+	rules: {
+		// @wix/custom-extensions only defines package exports, which this resolver cannot read.
+		'import/no-unresolved': ['error', { ignore: ['^@wix/custom-extensions'] }],
+	},
 };
