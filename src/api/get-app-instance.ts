@@ -11,12 +11,12 @@ import { appInstances } from '@wix/app-management';
  * @returns {Promise<Response>} The instance and site, or an error response.
  */
 export const GET: APIRoute = async () => {
-	const { subjectType } = await auth.getTokenInfo();
-	if (subjectType !== 'MEMBER' && subjectType !== 'USER') {
-		return Response.json({ error: 'Forbidden' }, { status: 403 });
-	}
-
 	try {
+		const { subjectType } = await auth.getTokenInfo();
+		if (subjectType !== 'MEMBER' && subjectType !== 'USER') {
+			return Response.json({ error: 'Forbidden' }, { status: 403 });
+		}
+
 		const elevatedGetAppInstance = auth.elevate(appInstances.getAppInstance);
 		const { instance, site } = await elevatedGetAppInstance();
 		return Response.json({ instance, site });

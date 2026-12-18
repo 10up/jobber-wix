@@ -94,9 +94,12 @@ const Panel: FC = () => {
 
 		httpClient
 			.fetchWithAuth(`${getAppApiUrl()}/get-app-instance`)
-			.then((res) => res.json())
-			.then(({ site }) => {
-				setDashboardUrl(`https://manage.wix.com/dashboard/${site?.siteId}/app/${APP_ID}`);
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data) => {
+				const siteId = data?.site?.siteId;
+				if (siteId) {
+					setDashboardUrl(`https://manage.wix.com/dashboard/${siteId}/app/${APP_ID}`);
+				}
 			})
 			.catch((err) => console.error('Failed to read the app instance:', err));
 	}, []);
