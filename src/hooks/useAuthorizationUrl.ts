@@ -2,12 +2,12 @@ import { useState, useEffect } from 'react';
 import { dashboard } from '@wix/dashboard';
 import { getAuthUrl } from '../utils/api';
 import { getAppInstanceFromUrl } from '../utils/wix';
-import pageMetadata from '../dashboard/pages/page.json';
+import { DASHBOARD_PAGE_ID } from '../utils/ids';
 
 async function getAuthorizationUrl() {
 	const instance = getAppInstanceFromUrl();
 	const returnUrl = await dashboard.getPageUrl({
-		pageId: pageMetadata.id,
+		pageId: DASHBOARD_PAGE_ID,
 	});
 	return getAuthUrl(instance, returnUrl);
 }

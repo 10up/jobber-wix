@@ -3,7 +3,7 @@ import { dashboard } from '@wix/dashboard';
 import { httpClient } from '@wix/essentials';
 import { getMiddlewareUrl, getAuthUrl } from '../utils/api';
 import { getAppInstanceFromUrl } from '../utils/wix';
-import pageMetadata from '../dashboard/pages/page.json';
+import { DASHBOARD_PAGE_ID } from '../utils/ids';
 import { useIsConnected } from './useIsConnected';
 
 type UseAuthResult = {
@@ -30,7 +30,7 @@ export function useAuth(): UseAuthResult {
 		const getAuthorizationUrl = async () => {
 			const instance = getAppInstanceFromUrl();
 			const returnUrl = await dashboard.getPageUrl({
-				pageId: pageMetadata.id,
+				pageId: DASHBOARD_PAGE_ID,
 			});
 			setAuthUrl(getAuthUrl(instance, returnUrl));
 		};
